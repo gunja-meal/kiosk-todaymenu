@@ -221,6 +221,65 @@
       color: #fff9f0;
     }
 
+    /* ==================== 테마 4: 귀여운 수량 안내 POP 톤 ==================== */
+    .theme-pop {
+      background: linear-gradient(180deg, #fff9d6 0%, #ffefeb 52%, #fff5f8 100%);
+      color: #3f2a1d;
+    }
+    .theme-pop .poster-inner-border {
+      border: 4px dashed #f59e0b;
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .theme-pop .poster-accent-text {
+      color: #e11d48;
+    }
+    .theme-pop .poster-school {
+      color: #7c2d12;
+      border-bottom: 2px dashed #fb923c;
+    }
+    .theme-pop .poster-title {
+      font-family: 'Noto Sans KR', sans-serif;
+      color: #ea580c;
+      font-weight: 900;
+      text-shadow: 0 5px 0 #fde68a, 0 8px 18px rgba(234, 88, 12, 0.22);
+    }
+    .theme-pop .poster-subtitle-badge {
+      background: linear-gradient(90deg, #8b5cf6, #7c3aed);
+      border: 3px solid #ffffff;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.28);
+    }
+    .theme-pop .poster-photo-frame {
+      border: 4px solid #f472b6;
+      background: #fff8f0;
+      box-shadow: 0 18px 40px rgba(244, 114, 182, 0.22);
+    }
+    .theme-pop .poster-menu-card {
+      background: #ffffff;
+      border: 3px solid #fbcfe8;
+    }
+    .theme-pop .poster-menu-item {
+      border-bottom: 1.5px dashed #f9a8d4;
+      color: #4a2e1f;
+    }
+    .theme-pop .poster-menu-item:last-child {
+      border-bottom: none;
+    }
+    .theme-pop .poster-allergy {
+      color: #be185d;
+    }
+    .theme-pop .poster-nutrition {
+      background: #fff1f2;
+      color: #881337;
+      border-top: 2px dashed #fbcfe8;
+    }
+    .theme-pop .poster-notice {
+      background: linear-gradient(90deg, #f472b6, #fb7185);
+      border: 3px solid #ffffff;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(244, 114, 182, 0.35);
+    }
+
     /* 드래그 앤 드롭 활성화 스타일 */
     .dropzone-active {
       border-color: #2563eb !important;
@@ -317,7 +376,7 @@
           <span class="inline-flex w-5 h-5 rounded-md bg-slate-900 text-white text-xs items-center justify-center">1</span>
           디자인 테마 선택
         </h2>
-        <div class="grid grid-cols-3 gap-2.5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <button type="button" data-theme="dark" class="theme-btn group p-2.5 rounded-xl border-2 border-blue-600 bg-blue-50/40 text-left transition">
             <div class="w-full h-9 rounded-lg bg-gradient-to-br from-neutral-900 to-neutral-800 border border-amber-400/50 mb-2 flex items-center justify-center">
               <span class="text-[10px] font-bold text-amber-300 tracking-wider">GOLD</span>
@@ -341,6 +400,36 @@
             <p class="text-xs font-bold text-slate-800 leading-tight">따뜻한 우드</p>
             <p class="text-[11px] text-slate-500">베이지 톤</p>
           </button>
+
+          <button type="button" data-theme="pop" class="theme-btn group p-2.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white text-left transition">
+            <div class="w-full h-9 rounded-lg bg-gradient-to-br from-[#fff9d6] to-[#ffd6e7] border border-[#f472b6] mb-2 flex items-center justify-center">
+              <span class="text-[10px] font-bold text-[#e11d48] tracking-wider">POP</span>
+            </div>
+            <p class="text-xs font-bold text-slate-800 leading-tight">수량 안내</p>
+            <p class="text-[11px] text-slate-500">귀여운 POP</p>
+          </button>
+        </div>
+
+        <!-- 수량 안내 POP 전용 설정 (POP 테마 선택 시 표시) -->
+        <div id="pop-options-box" class="mt-3 p-3.5 rounded-xl bg-pink-50/80 border border-pink-200 space-y-2.5 hidden">
+          <p class="text-xs font-bold text-pink-800">🎀 수량 안내 숫자판 · 말풍선 설정</p>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="input-pop-item" class="block text-[11px] font-semibold text-pink-900 mb-1">수량 제한 품목</label>
+              <input id="input-pop-item" type="text" value="왕만두"
+                class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-pink-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-400" />
+            </div>
+            <div>
+              <label for="input-pop-qty" class="block text-[11px] font-semibold text-pink-900 mb-1">배식 수량 (숫자판)</label>
+              <input id="input-pop-qty" type="text" value="1개"
+                class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-pink-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-400" />
+            </div>
+          </div>
+          <div>
+            <label for="input-pop-bubble" class="block text-[11px] font-semibold text-pink-900 mb-1">말풍선 안내 문구</label>
+            <input id="input-pop-bubble" type="text" value="💕 수량 부족.. 정량 배식만 가능해용"
+              class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-pink-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
         </div>
       </div>
 
@@ -476,34 +565,46 @@
           class="w-full px-3 py-2.5 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 leading-relaxed"
           placeholder="한 줄에 한 메뉴씩 입력하세요."></textarea>
         <p class="text-[11px] text-slate-400">※ 나이스(NEIS) 식단을 그대로 복사·붙여넣기 해도 됩니다.</p>
+
+        <!-- 메뉴 글자 크기 조절 슬라이더 -->
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="flex justify-between items-center text-xs text-slate-600 mb-1.5">
+            <label for="menu-size" class="font-semibold">메뉴 글자 크기</label>
+            <span id="menu-size-val" class="font-bold text-blue-600">46px</span>
+          </div>
+          <input id="menu-size" type="range" min="22" max="72" value="46" step="1"
+            class="w-full accent-blue-600 cursor-pointer" />
+        </div>
       </div>
 
-      <!-- 5. 영양정보 & 하단 안내 문구 -->
-      <div class="space-y-3 pb-4">
+      <!-- 5. 영양정보 및 하단 안내 문구 -->
+      <div class="space-y-3">
         <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
           <span class="inline-flex w-5 h-5 rounded-md bg-slate-900 text-white text-xs items-center justify-center">5</span>
-          영양정보 및 하단 안내
+          영양정보 및 하단 안내 문구
         </h2>
 
         <div>
-          <label for="input-nutrition" class="block text-xs font-semibold text-slate-600 mb-1">영양정보 (한 줄 요약)</label>
+          <label for="input-nutrition" class="block text-xs font-semibold text-slate-600 mb-1">영양정보 요약</label>
           <input id="input-nutrition" type="text"
-            class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="예: 탄수화물 187.5g | 단백질 28.6g | 지방 20.1g" />
         </div>
 
         <div>
           <label for="input-notice" class="block text-xs font-semibold text-slate-600 mb-1">하단 안내 문구</label>
           <textarea id="input-notice" rows="2"
-            class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 leading-snug"></textarea>
+            class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 leading-relaxed"
+            placeholder="예: 탄수화물 초과로 만두는 1인 1개씩 제공합니다."></textarea>
         </div>
 
         <!-- 하단 안내 문구 글자 크기 조절 -->
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
           <div class="flex justify-between items-center text-xs text-slate-600 mb-1.5">
             <label for="notice-size" class="font-semibold">하단 안내 문구 글자 크기</label>
-            <span id="notice-size-val" class="font-bold text-blue-600">30px</span>
+            <span id="notice-size-val" class="font-bold text-blue-600">38px</span>
           </div>
-          <input id="notice-size" type="range" min="18" max="48" value="30" step="1"
+          <input id="notice-size" type="range" min="18" max="60" value="38" step="1"
             class="w-full accent-blue-600 cursor-pointer" />
         </div>
       </div>
@@ -549,9 +650,9 @@
               </div>
             </header>
 
-            <!-- 중앙: 실제 식판 사진 영역 (높이 제한을 풀어 더 크게 꽉 차도록 확장) -->
-            <div class="my-1 flex-1 min-h-[580px] flex items-center">
-              <div class="poster-photo-frame relative w-full h-full rounded-[24px] overflow-hidden flex items-center justify-center">
+            <!-- 중앙: 실제 식판 사진 영역 (위아래 폭 확장) -->
+            <div class="my-1 flex-1 min-h-[660px] max-h-[880px] flex flex-col gap-3 justify-center">
+              <div class="poster-photo-frame relative w-full flex-1 rounded-[24px] overflow-hidden flex items-center justify-center">
                 <!-- 사진 없을 때 안내 화면 -->
                 <div id="preview-photo-placeholder" class="flex flex-col items-center justify-center text-center px-10">
                   <div class="w-28 h-28 rounded-full bg-current/10 flex items-center justify-center text-[64px] mb-6 opacity-80">
@@ -566,23 +667,41 @@
                   class="hidden w-full h-full object-cover transition-none"
                   style="object-position: 50% 50%; transform: scale(1);" />
               </div>
+
+              <!-- 수량 안내 POP 전용 영역 (사진을 가리지 않고 하단에 나란히 배치) -->
+              <div id="pop-overlay" class="hidden w-full flex items-center justify-between gap-4 px-1 flex-shrink-0">
+                <!-- 좌측 숫자판 -->
+                <div class="bg-white border-[5px] border-[#ea580c] rounded-[24px] px-7 py-3 shadow-lg text-center flex items-center gap-4 flex-shrink-0">
+                  <div class="text-left">
+                    <p class="text-[20px] font-bold text-[#7c2d12] leading-tight">오늘 준비된</p>
+                    <p id="preview-pop-item" class="text-[28px] font-extrabold text-[#ea580c] leading-tight">왕만두 수량</p>
+                  </div>
+                  <p id="preview-pop-qty" class="text-[68px] font-black text-[#e11d48] leading-none tracking-tight">1개</p>
+                </div>
+                <!-- 우측 말풍선 -->
+                <div class="flex-1 bg-white border-[4px] border-[#3f2a1d] rounded-[24px] px-6 py-4 shadow-md text-center">
+                  <p id="preview-pop-bubble" class="text-[34px] font-extrabold text-[#3f2a1d] leading-snug break-keep">
+                    💕 수량 부족.. 정량 배식만 가능해용
+                  </p>
+                </div>
+              </div>
             </div>
 
             <!-- 하단: 식단 목록 / 영양정보 / 안내 문구 -->
-            <footer class="flex flex-col gap-3.5 flex-shrink-0">
-              <!-- 식단 카드 -->
+            <footer class="flex flex-col gap-3 flex-shrink-0">
+              <!-- 식단 카드 (1열 중앙 정렬) -->
               <div class="poster-menu-card rounded-[24px] overflow-hidden">
-                <ul id="preview-menu-list" class="px-9 py-4 flex flex-col">
+                <ul id="preview-menu-list" class="px-7 py-2.5 flex flex-col">
                   <!-- JS로 동적 렌더링 -->
                 </ul>
-                <div id="preview-nutrition-wrap" class="poster-nutrition px-8 py-3 text-center text-[24px] font-medium tracking-tight">
+                <div id="preview-nutrition-wrap" class="poster-nutrition px-6 py-2 text-center text-[20px] font-medium tracking-tight">
                   <span id="preview-nutrition"></span>
                 </div>
               </div>
 
               <!-- 하단 안내 문구 -->
               <div id="preview-notice-wrap" class="poster-notice rounded-[20px] flex items-center justify-center text-center">
-                <p id="preview-notice" class="balanced-text text-[32px] font-bold leading-snug"></p>
+                <p id="preview-notice" class="balanced-text text-[38px] font-bold leading-snug"></p>
               </div>
             </footer>
 
@@ -630,7 +749,8 @@
       nutrition: '탄수화물 187.5g | 단백질 28.6g | 지방 20.1g | 칼슘 304.9mg | 철분 4.8mg',
       notice: '탄수화물 초과로 만두는 1인 1개씩 제공합니다.',
       subtitleSize: 32,
-      noticeSize: 30,
+      menuSize: 46,
+      noticeSize: 38,
       photoZoom: 100,
       photoPosY: 50,
     };
@@ -639,12 +759,21 @@
       dark: '파인다이닝 다크 톤',
       white: '깔끔한 화이트 톤',
       wood: '따뜻한 우드·베이지 톤',
+      pop: '귀여운 수량 안내 POP',
     };
 
     // DOM 요소 참조
     const els = {
       neisDatePicker: document.getElementById('neis-date-picker'),
       btnFetchNeis: document.getElementById('btn-fetch-neis'),
+      popOptionsBox: document.getElementById('pop-options-box'),
+      popItem: document.getElementById('input-pop-item'),
+      popQty: document.getElementById('input-pop-qty'),
+      popBubble: document.getElementById('input-pop-bubble'),
+      popOverlay: document.getElementById('pop-overlay'),
+      previewPopItem: document.getElementById('preview-pop-item'),
+      previewPopQty: document.getElementById('preview-pop-qty'),
+      previewPopBubble: document.getElementById('preview-pop-bubble'),
       school: document.getElementById('input-school'),
       date: document.getElementById('input-date'),
       title: document.getElementById('input-title'),
@@ -655,6 +784,8 @@
       notice: document.getElementById('input-notice'),
       subtitleSize: document.getElementById('subtitle-size'),
       subtitleSizeVal: document.getElementById('subtitle-size-val'),
+      menuSize: document.getElementById('menu-size'),
+      menuSizeVal: document.getElementById('menu-size-val'),
       noticeSize: document.getElementById('notice-size'),
       noticeSizeVal: document.getElementById('notice-size-val'),
 
@@ -700,115 +831,105 @@
     let currentTheme = DEFAULTS.theme;
     let uploadedPhotoDataUrl = '';
     let toastTimer = null;
+    const STORAGE_KEY = 'school_meal_poster_recent_v1';
 
     /**
-     * 오늘 날짜를 'YYYY-MM-DD' 형식과 'YYYY년 M월 D일 (요일)' 형식으로 반환
+     * 입력값 및 사진 완전히 빈 상태로 초기화
      */
-    function getTodayDateInfo(dateObj = new Date()) {
-      const yyyy = dateObj.getFullYear();
-      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const dd = String(dateObj.getDate()).padStart(2, '0');
-      const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
-      const dayStr = dayNames[dateObj.getDay()];
+    function resetAll() {
+      const today = getTodayDateInfo();
+      els.school.value = '';
+      els.date.value = '';
+      els.neisDatePicker.value = today.iso;
+      els.title.value = '';
+      els.subtitle.value = '';
+      els.menu.value = '';
+      els.toggleAllergy.checked = false;
+      els.nutrition.value = '';
+      els.notice.value = '';
+      els.subtitleSize.value = DEFAULTS.subtitleSize;
+      els.menuSize.value = DEFAULTS.menuSize;
+      els.noticeSize.value = DEFAULTS.noticeSize;
+      els.popItem.value = '';
+      els.popQty.value = '';
+      els.popBubble.value = '';
 
-      return {
-        iso: `${yyyy}-${mm}-${dd}`,
-        ymd: `${yyyy}${mm}${dd}`,
-        korean: `${yyyy}년 ${dateObj.getMonth() + 1}월 ${dateObj.getDate()}일 (${dayStr})`,
-      };
+      uploadedPhotoDataUrl = '';
+      els.photoInput.value = '';
+      els.previewPhoto.src = '';
+      els.previewPhoto.classList.add('hidden');
+      els.previewPhotoPlaceholder.classList.remove('hidden');
+      els.photoControls.classList.add('hidden');
+      els.photoZoom.value = DEFAULTS.photoZoom;
+      els.photoPosY.value = DEFAULTS.photoPosY;
+
+      applyTheme(DEFAULTS.theme);
+      updatePreview();
+      applyPhotoTransform();
+      localStorage.removeItem(STORAGE_KEY);
+      showToast('모든 입력 내용이 빈 상태로 초기화되었습니다.');
     }
 
     /**
-     * 'YYYY-MM-DD' 문자열을 한국어 날짜 표기('YYYY년 M월 D일 (요일)')로 변환
+     * 현재 입력된 텍스트·설정을 브라우저(localStorage)에 자동 저장
      */
-    function formatIsoToKoreanDate(isoDate) {
-      if (!isoDate) return '';
-      const [y, m, d] = isoDate.split('-').map(Number);
-      if (!y || !m || !d) return '';
-      return getTodayDateInfo(new Date(y, m - 1, d)).korean;
-    }
-
-    /**
-     * 나이스(NEIS) 오픈 API로 학교 코드 조회 후 해당 날짜 중식 식단/영양정보 불러오기
-     */
-    async function fetchNeisMeal() {
-      const schoolName = els.school.value.trim();
-      const isoDate = els.neisDatePicker.value || getTodayDateInfo().iso;
-      const ymd = isoDate.replace(/-/g, '');
-
-      if (!schoolName) {
-        showToast('학교명을 먼저 입력해 주세요.');
-        return;
-      }
-
-      const originalText = els.btnFetchNeis.textContent;
-      els.btnFetchNeis.disabled = true;
-      els.btnFetchNeis.textContent = '조회 중...';
-
+    function saveToLocalStorage() {
       try {
-        // 날짜 표기 자동 반영
-        els.date.value = formatIsoToKoreanDate(isoDate);
+        const data = {
+          theme: currentTheme,
+          school: els.school.value,
+          date: els.date.value,
+          neisDate: els.neisDatePicker.value,
+          title: els.title.value,
+          subtitle: els.subtitle.value,
+          menu: els.menu.value,
+          hideAllergy: els.toggleAllergy.checked,
+          nutrition: els.nutrition.value,
+          notice: els.notice.value,
+          subtitleSize: els.subtitleSize.value,
+          menuSize: els.menuSize.value,
+          noticeSize: els.noticeSize.value,
+          popItem: els.popItem.value,
+          popQty: els.popQty.value,
+          popBubble: els.popBubble.value,
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        console.warn('로컬 저장 실패:', e);
+      }
+    }
+
+    /**
+     * 브라우저(localStorage)에 저장된 최근 텍스트·설정 불러오기
+     */
+    function loadFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+
+        if (data.school !== undefined) els.school.value = data.school;
+        if (data.date !== undefined) els.date.value = data.date;
+        if (data.neisDate !== undefined) els.neisDatePicker.value = data.neisDate;
+        if (data.title !== undefined) els.title.value = data.title;
+        if (data.subtitle !== undefined) els.subtitle.value = data.subtitle;
+        if (data.menu !== undefined) els.menu.value = data.menu;
+        if (data.hideAllergy !== undefined) els.toggleAllergy.checked = data.hideAllergy;
+        if (data.nutrition !== undefined) els.nutrition.value = data.nutrition;
+        if (data.notice !== undefined) els.notice.value = data.notice;
+        if (data.subtitleSize !== undefined) els.subtitleSize.value = data.subtitleSize;
+        if (data.menuSize !== undefined) els.menuSize.value = data.menuSize;
+        if (data.noticeSize !== undefined) els.noticeSize.value = data.noticeSize;
+        if (data.popItem !== undefined) els.popItem.value = data.popItem;
+        if (data.popQty !== undefined) els.popQty.value = data.popQty;
+        if (data.popBubble !== undefined) els.popBubble.value = data.popBubble;
+
+        applyTheme(data.theme || DEFAULTS.theme);
         updatePreview();
-
-        // 1) 학교 기본정보에서 교육청코드(ATPT_OFCDC_SC_CODE)와 표준학교코드(SD_SCHUL_CODE) 조회 (인증키 없이 호출)
-        const schoolUrl = `https://open.neis.go.kr/hub/schoolInfo?Type=json&pIndex=1&pSize=5&SCHUL_NM=${encodeURIComponent(schoolName)}`;
-        const schoolRes = await fetch(schoolUrl);
-        const schoolJson = await schoolRes.json();
-
-        const schoolRows = schoolJson?.schoolInfo?.[1]?.row;
-        if (!schoolRows || schoolRows.length === 0) {
-          showToast('학교 정보를 찾지 못했습니다. 정확한 학교명을 입력해 주세요.');
-          return;
-        }
-
-        const { ATPT_OFCDC_SC_CODE: officeCode, SD_SCHUL_CODE: schoolCode } = schoolRows[0];
-
-        // 2) 해당 날짜 급식식단정보(중식: MMEAL_SC_CODE=2) 조회
-        const mealUrl = `https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&pIndex=1&pSize=5&ATPT_OFCDC_SC_CODE=${officeCode}&SD_SCHUL_CODE=${schoolCode}&MMEAL_SC_CODE=2&MLSV_YMD=${ymd}`;
-        const mealRes = await fetch(mealUrl);
-        const mealJson = await mealRes.json();
-
-        const mealRow = mealJson?.mealServiceDietInfo?.[1]?.row?.[0];
-        if (!mealRow) {
-          showToast('선택한 날짜의 중식 식단이 없습니다.');
-          return;
-        }
-
-        // 메뉴 텍스트 정리 (<br/> -> 줄바꿈)
-        const rawMenu = mealRow.DDISH_NM || '';
-        els.menu.value = rawMenu
-          .replace(/<br\s*\/?>/gi, '\n')
-          .split('\n')
-          .map((line) => line.trim())
-          .filter(Boolean)
-          .join('\n');
-
-        // 영양정보 요약 정리
-        if (mealRow.NTR_INFO) {
-          const ntrMap = {};
-          mealRow.NTR_INFO.split(/<br\s*\/?>/gi).forEach((entry) => {
-            const [k, v] = entry.split(':').map((s) => (s || '').trim());
-            if (k && v) ntrMap[k] = v;
-          });
-          const summaryParts = [];
-          if (ntrMap['탄수화물(g)']) summaryParts.push(`탄수화물 ${ntrMap['탄수화물(g)']}g`);
-          if (ntrMap['단백질(g)']) summaryParts.push(`단백질 ${ntrMap['단백질(g)']}g`);
-          if (ntrMap['지방(g)']) summaryParts.push(`지방 ${ntrMap['지방(g)']}g`);
-          if (ntrMap['칼슘(mg)']) summaryParts.push(`칼슘 ${ntrMap['칼슘(mg)']}mg`);
-          if (ntrMap['철분(mg)']) summaryParts.push(`철분 ${ntrMap['철분(mg)']}mg`);
-          if (summaryParts.length > 0) {
-            els.nutrition.value = summaryParts.join(' | ');
-          }
-        }
-
-        updatePreview();
-        showToast(`${els.date.value} 식단을 자동으로 불러왔습니다!`);
-      } catch (err) {
-        console.error('NEIS API 조회 오류:', err);
-        showToast('식단 조회 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
-      } finally {
-        els.btnFetchNeis.disabled = false;
-        els.btnFetchNeis.textContent = originalText;
+        return true;
+      } catch (e) {
+        console.warn('로컬 불러오기 실패:', e);
+        return false;
       }
     }
 
@@ -882,25 +1003,26 @@
         .map((line) => parseMenuLine(line, hideAllergy))
         .filter(Boolean);
 
-      // 메뉴 개수에 따라 글자 크기 유동 조절 (가독성 확보 및 화면 꽉 채우기)
-      let fontSizeClass = 'text-[46px] py-3.5';
-      if (validItems.length >= 8) {
-        fontSizeClass = 'text-[34px] py-2';
-      } else if (validItems.length >= 7) {
-        fontSizeClass = 'text-[38px] py-2.5';
-      }
+      // 사용자가 조절한 메뉴 글자 크기 적용
+      const menuSize = Number(els.menuSize.value) || 46;
+      els.menuSizeVal.textContent = `${menuSize}px`;
+      const allergySize = Math.max(16, Math.round(menuSize * 0.6));
 
       validItems.forEach((item) => {
         const li = document.createElement('li');
-        li.className = `poster-menu-item flex items-center justify-between gap-4 font-semibold tracking-tight ${fontSizeClass}`;
+        li.className = 'poster-menu-item flex items-center justify-center gap-1.5 font-semibold tracking-tight py-1.5 text-center';
+        li.style.fontSize = `${menuSize}px`;
+        li.style.lineHeight = '1.25';
 
         const nameSpan = document.createElement('span');
+        nameSpan.className = 'truncate';
         nameSpan.textContent = item.name;
         li.appendChild(nameSpan);
 
         if (item.allergy) {
           const allergySpan = document.createElement('span');
-          allergySpan.className = 'poster-allergy text-[24px] font-medium flex-shrink-0';
+          allergySpan.className = 'poster-allergy font-medium flex-shrink-0';
+          allergySpan.style.fontSize = `${allergySize}px`;
           allergySpan.textContent = item.allergy;
           li.appendChild(allergySpan);
         }
@@ -930,6 +1052,21 @@
       } else {
         els.previewNoticeWrap.classList.add('hidden');
       }
+
+      // 수량 안내 POP 전용 오버레이 업데이트
+      if (els.previewPopItem) {
+        const itemLabel = els.popItem.value.trim() || '메뉴';
+        els.previewPopItem.textContent = `${itemLabel} 수량`;
+      }
+      if (els.previewPopQty) {
+        els.previewPopQty.textContent = els.popQty.value.trim() || '1개';
+      }
+      if (els.previewPopBubble) {
+        els.previewPopBubble.textContent = els.popBubble.value.trim();
+      }
+
+      // 변경 사항 브라우저에 자동 저장
+      saveToLocalStorage();
     }
 
     /**
@@ -937,9 +1074,13 @@
      */
     function applyTheme(theme) {
       currentTheme = theme;
-      els.posterCanvas.classList.remove('theme-dark', 'theme-white', 'theme-wood');
+      els.posterCanvas.classList.remove('theme-dark', 'theme-white', 'theme-wood', 'theme-pop');
       els.posterCanvas.classList.add(`theme-${theme}`);
       els.themeBadgeLabel.textContent = THEME_LABELS[theme] || '';
+
+      const isPop = theme === 'pop';
+      if (els.popOptionsBox) els.popOptionsBox.classList.toggle('hidden', !isPop);
+      if (els.popOverlay) els.popOverlay.classList.toggle('hidden', !isPop);
 
       els.themeBtns.forEach((btn) => {
         const isActive = btn.dataset.theme === theme;
@@ -947,6 +1088,8 @@
         btn.classList.toggle('bg-blue-50/40', isActive);
         btn.classList.toggle('border-slate-200', !isActive);
       });
+
+      saveToLocalStorage();
     }
 
     /**
@@ -999,38 +1142,6 @@
 
       els.previewPhoto.style.transform = `scale(${zoom / 100})`;
       els.previewPhoto.style.objectPosition = `50% ${posY}%`;
-    }
-
-    /**
-     * 입력값 및 사진 기본값으로 초기화
-     */
-    function resetAll() {
-      const today = getTodayDateInfo();
-      els.school.value = DEFAULTS.school;
-      els.date.value = today.korean;
-      els.neisDatePicker.value = today.iso;
-      els.title.value = DEFAULTS.title;
-      els.subtitle.value = DEFAULTS.subtitle;
-      els.menu.value = DEFAULTS.menu;
-      els.toggleAllergy.checked = DEFAULTS.hideAllergy;
-      els.nutrition.value = DEFAULTS.nutrition;
-      els.notice.value = DEFAULTS.notice;
-      els.subtitleSize.value = DEFAULTS.subtitleSize;
-      els.noticeSize.value = DEFAULTS.noticeSize;
-
-      uploadedPhotoDataUrl = '';
-      els.photoInput.value = '';
-      els.previewPhoto.src = '';
-      els.previewPhoto.classList.add('hidden');
-      els.previewPhotoPlaceholder.classList.remove('hidden');
-      els.photoControls.classList.add('hidden');
-      els.photoZoom.value = DEFAULTS.photoZoom;
-      els.photoPosY.value = DEFAULTS.photoPosY;
-
-      applyTheme(DEFAULTS.theme);
-      updatePreview();
-      applyPhotoTransform();
-      showToast('기본 내용으로 초기화되었습니다.');
     }
 
     /**
@@ -1225,6 +1336,14 @@
             noticeStroke: '#e6b88a',
             noticeColor: '#fff9f0',
           },
+          pop: {
+            subBg: '#7c3aed',
+            subStroke: '#ffffff',
+            subColor: '#ffffff',
+            noticeBg: '#f472b6',
+            noticeStroke: '#ffffff',
+            noticeColor: '#ffffff',
+          },
         }[currentTheme] || {
           subBg: 'rgba(212, 175, 55, 0.14)',
           subStroke: 'rgba(212, 175, 55, 0.5)',
@@ -1235,7 +1354,7 @@
         };
 
         const subSize = Number(els.subtitleSize.value) || 32;
-        const noticeSize = Number(els.noticeSize.value) || 30;
+        const noticeSize = Number(els.noticeSize.value) || 38;
 
         if (subtitleText && subCenterY > 0) {
           drawCenteredBalancedTextOnCanvas(canvas, {
@@ -1315,6 +1434,111 @@
       els.fullscreenHost.innerHTML = '';
     }
 
+    /**
+     * 오늘 날짜 정보를 ISO(YYYY-MM-DD) 및 한국어 표기(YYYY년 M월 D일 (요일))로 반환
+     */
+    function getTodayDateInfo() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const iso = `${y}-${m}-${d}`;
+      return { iso, korean: formatIsoToKoreanDate(iso) };
+    }
+
+    /**
+     * YYYY-MM-DD 형식을 "YYYY년 M월 D일 (요일)" 형식으로 변환
+     */
+    function formatIsoToKoreanDate(isoDate) {
+      if (!isoDate) return '';
+      const parts = isoDate.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return isoDate;
+      const [y, m, d] = parts;
+      const dateObj = new Date(y, m - 1, d);
+      const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+      return `${y}년 ${m}월 ${d}일 (${dayNames[dateObj.getDay()]})`;
+    }
+
+    /**
+     * 나이스(NEIS) 오픈 API에서 학교명·날짜 기준 중식 식단과 영양정보 자동 불러오기
+     */
+    async function fetchNeisMeal() {
+      const schoolName = els.school.value.trim();
+      const isoDate = els.neisDatePicker.value;
+
+      if (!schoolName) {
+        showToast('학교명을 먼저 입력해 주세요.');
+        return;
+      }
+      if (!isoDate) {
+        showToast('불러올 날짜를 선택해 주세요.');
+        return;
+      }
+
+      const originalText = els.btnFetchNeis.textContent;
+      els.btnFetchNeis.disabled = true;
+      els.btnFetchNeis.textContent = '불러오는 중...';
+
+      try {
+        // 1) 학교 기본 정보 조회 (교육청 코드, 행정표준코드)
+        const schoolUrl = `https://open.neis.go.kr/hub/schoolInfo?Type=json&pIndex=1&pSize=5&SCHUL_NM=${encodeURIComponent(schoolName)}`;
+        const schoolRes = await fetch(schoolUrl);
+        if (!schoolRes.ok) throw new Error('학교 정보 요청 실패');
+        const schoolData = await schoolRes.json();
+
+        const schoolRow = schoolData?.schoolInfo?.[1]?.row?.[0];
+        if (!schoolRow) {
+          showToast(`"${schoolName}" 학교를 찾을 수 없습니다.`);
+          return;
+        }
+
+        const officeCode = schoolRow.ATPT_OFCDC_SC_CODE;
+        const schoolCode = schoolRow.SD_SCHUL_CODE;
+        const mlsvYmd = isoDate.replace(/-/g, '');
+
+        // 2) 해당 날짜 급식(중식) 식단 조회
+        const mealUrl = `https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&pIndex=1&pSize=5&ATPT_OFCDC_SC_CODE=${encodeURIComponent(officeCode)}&SD_SCHUL_CODE=${encodeURIComponent(schoolCode)}&MLSV_YMD=${mlsvYmd}`;
+        const mealRes = await fetch(mealUrl);
+        if (!mealRes.ok) throw new Error('식단 정보 요청 실패');
+        const mealData = await mealRes.json();
+
+        const rows = mealData?.mealServiceDietInfo?.[1]?.row || [];
+        const lunchRow = rows.find((r) => r.MMEAL_SC_NM === '중식') || rows[0];
+
+        if (!lunchRow) {
+          showToast('선택한 날짜에 등록된 급식 정보가 없습니다.');
+          return;
+        }
+
+        // 메뉴 텍스트 정리 (<br/> -> 줄바꿈)
+        const cleanMenu = (lunchRow.DDISH_NM || '')
+          .replace(/<br\s*\/?>/gi, '\n')
+          .split('\n')
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .join('\n');
+
+        // 영양정보 정리
+        const cleanNutrition = (lunchRow.NTR_INFO || '')
+          .replace(/<br\s*\/?>/gi, ' | ')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        els.date.value = formatIsoToKoreanDate(isoDate);
+        els.menu.value = cleanMenu;
+        if (cleanNutrition) els.nutrition.value = cleanNutrition;
+
+        updatePreview();
+        showToast(`${els.date.value} 식단을 불러왔습니다!`);
+      } catch (err) {
+        console.error('NEIS 식단 불러오기 오류:', err);
+        showToast('식단을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      } finally {
+        els.btnFetchNeis.disabled = false;
+        els.btnFetchNeis.textContent = originalText;
+      }
+    }
+
     // ==================== 이벤트 리스너 바인딩 ====================
     [
       els.school,
@@ -1325,7 +1549,11 @@
       els.nutrition,
       els.notice,
       els.subtitleSize,
+      els.menuSize,
       els.noticeSize,
+      els.popItem,
+      els.popQty,
+      els.popBubble,
     ].forEach((input) => {
       if (input) input.addEventListener('input', updatePreview);
     });
@@ -1402,7 +1630,12 @@
 
     // 초기 실행
     window.addEventListener('DOMContentLoaded', () => {
-      resetAll();
+      const restored = loadFromLocalStorage();
+      if (!restored) {
+        resetAll();
+      } else {
+        showToast('최근 작업한 내용을 자동으로 불러왔습니다.');
+      }
       updatePosterScale();
     });
   </script>
